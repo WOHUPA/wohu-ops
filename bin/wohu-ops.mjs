@@ -23,6 +23,7 @@ function printHelp() {
 常用参数:
   -k, --key <CODE>      班级通码或个人 Pro 升级卡密（留空复用已保存卡密或交互输入）
   -t, --target <NAME>   安装目标（默认 current：仅自动识别并安装当前所在 Agent 原生格式）
+      --profile <NAME>  可选：指定豆包工作 Profile（默认自动识别当前活跃账号，填 all 更新全部）
       --server <URL>    可选：覆盖默认授权服务器地址
       --check-only      仅检查当前 Agent 是否有新版本，不修改本地文件
   -h, --help            显示帮助信息
@@ -33,6 +34,7 @@ function parseArgs(argv) {
   const args = {
     key: "",
     target: "current",
+    profile: "",
     server: "",
     checkOnly: false,
     help: false,
@@ -51,6 +53,10 @@ function parseArgs(argv) {
       args.target = argv[++i] || "current";
     } else if (tok.startsWith("--target=")) {
       args.target = tok.slice("--target=".length);
+    } else if (tok === "--profile") {
+      args.profile = argv[++i] || "";
+    } else if (tok.startsWith("--profile=")) {
+      args.profile = tok.slice("--profile=".length);
     } else if (tok === "--server") {
       args.server = argv[++i] || "";
     } else if (tok.startsWith("--server=")) {
@@ -112,6 +118,7 @@ async function main() {
     serverUrl,
     licenseCode: key,
     targets,
+    doubaoworkProfile: args.profile || undefined,
     interactive: true,
   });
 

@@ -1,6 +1,6 @@
 {
   "name": "wohu-ops",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "卧虎亚马逊运营套件官方一键安装器（自动识别当前 AI 客户端并仅安装该端原生支持的插件格式）",
   "type": "module",
   "bin": {
