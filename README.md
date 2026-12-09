@@ -7,7 +7,7 @@
 在任意 AI 客户端或终端（Windows / macOS / Linux 通用）中执行：
 
 ```bash
-npx -y https://github.com/WOHUPA/wohu-ops/archive/refs/tags/v1.1.4.tar.gz --key <你的班级通码或个人卡密>
+npx -y https://github.com/WOHUPA/wohu-ops/archive/refs/tags/v1.1.5.tar.gz --key <你的班级通码或个人卡密>
 ```
 
 ## 核心特性
