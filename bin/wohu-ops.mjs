@@ -25,6 +25,7 @@ function printHelp() {
   -t, --target <NAME>   安装目标（默认 current：仅自动识别并安装当前所在 Agent 原生格式）
       --profile <NAME>  可选：指定豆包工作 Profile（默认自动识别当前活跃账号，填 all 更新全部）
       --server <URL>    可选：覆盖默认授权服务器地址
+      --skip-deps       仅安装插件，跳过 Python 与技能依赖自动检测补齐
       --check-only      仅检查当前 Agent 是否有新版本，不修改本地文件
   -h, --help            显示帮助信息
 `);
@@ -36,6 +37,7 @@ function parseArgs(argv) {
     target: "current",
     profile: "",
     server: "",
+    skipDeps: false,
     checkOnly: false,
     help: false,
   };
@@ -45,6 +47,8 @@ function parseArgs(argv) {
       args.help = true;
     } else if (tok === "--check-only") {
       args.checkOnly = true;
+    } else if (tok === "--skip-deps") {
+      args.skipDeps = true;
     } else if (tok === "-k" || tok === "--key") {
       args.key = argv[++i] || "";
     } else if (tok.startsWith("--key=")) {
@@ -120,10 +124,29 @@ async function main() {
     targets,
     doubaoworkProfile: args.profile || undefined,
     interactive: true,
+    skipDeps: args.skipDeps,
   });
 
   const names = summary.resolved_targets.map((t) => TARGET_DISPLAY_NAMES[t] || t).join("、");
-  console.log(`已完成 ${names} 的插件安装/升级！如该客户端正在运行，完全退出后重新打开即可生效。`);
+  const envInfo = summary.environment;
+  console.log("\n================ 卧虎套件安装与环境配齐汇总 ================");
+  console.log(`• Node.js 环境 : v${process.versions.node} (已就绪)`);
+  if (envInfo) {
+    if (envInfo.python_found) {
+      const depDesc =
+        envInfo.packages_missing.length === 0
+          ? `技能依赖 ${envInfo.packages_ready.join("/")} 已全部就绪`
+          : `已就绪 ${envInfo.packages_ready.join("/") || "无"}；待补 ${envInfo.packages_missing.join("/")}`;
+      console.log(`• Python 环境  : ${envInfo.python_version} (${depDesc})`);
+    } else {
+      console.log("• Python 环境  : 未检测到 Python ≥3.10（可稍后安装 Python 3.12 以支持表格/图片脚本）");
+    }
+  }
+  console.log(
+    `• 插件安装结果 : ${names} -> v${summary.activation.version} (已绑设备 ${summary.activation.bound_devices}/${summary.activation.max_devices} 台)`
+  );
+  console.log("• 下一步操作   : 请完全退出并重新打开当前 AI 客户端使新插件生效！");
+  console.log("============================================================");
   console.log(JSON.stringify(summary.installed, null, 2));
   return 0;
 }
