@@ -17,7 +17,7 @@ function printHelp() {
   console.log(`卧虎亚马逊运营套件官方安装器 (wohu-ops)
 
 用法:
-  npx -y wohu-ops --key <卡密或班级通码> [--target current|workbuddy|doubaowork|antigravity|codex|claude|all]
+  npx -y wohu-ops --key <卡密或班级通码> [--target current|workbuddy|doubaowork|antigravity|codex|claude|dsh|all]
   npx -y wohu-ops --check-only [--key <卡密>]
 
 常用参数:
